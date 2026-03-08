@@ -1,3 +1,4 @@
+import time
 def lister(a,b,c):
     ders = []
     ders.append(a)
@@ -19,9 +20,12 @@ def dersgiris():
             print("Lütfen geçerli bir harf notu giriniz.")
             continue
         dersler.append(lister(dersadi,kredi,harfnotu))
+        print()
         break
 
 def hesaplayici():
+    print("Hesaplanıyor...")
+    time.sleep(1)
     for a in dersler:
         puan = 0
         if a[2].lower() == "aa":
@@ -52,24 +56,68 @@ def hesaplayici():
     toplam = sum(notes)
     gpa = toplam / sum(krediler)
     print(gpa)
-
+def dersgoruntuleme():
+    while True:
+        if len(dersler) != 0:
+            a = 0
+            for ders in dersler:
+                a += 1
+                print(str(a)+". Ders")
+                print("Ders adı: "+ders[0])
+                print("Kredisi: "+str(ders[1]))
+                print("Harf notu: "+ders[2].upper())
+                print()
+        else:
+            print("Lütfen önce ders ekleyiniz.")
+            time.sleep(3)
+            
+            break
+        giris1 = input("Ders silmek için 1'e, Çıkmak için 2'ye basınız: ")
+        if giris1 == "1":
+            try:
+                giris2 = int(input("Silmek istediğiniz ders numarasını yazınız: "))
+            except ValueError:
+                print("Lütfen geçerli bir numara giriniz.")
+                continue
+            try:
+                del dersler[giris2-1]
+                print()
+                break
+            except IndexError:
+                print("Lütfen geçerli bir numara giriniz.")
+        elif giris1 == "2":
+            break
     
 
 
         
 
-
+print("GANO Hesaplayıcıya hoş geldiniz.")
 while True:
-    print("GANO Hesaplayıcıya hoş geldiniz.")
-    print("Ders eklemek için 1'e, GANO'nuzu hesaplamak için 2'ye, Çıkmak için 3'e basınız.")
+    time.sleep(1)
+    print("-------------------------------")
+    print("Ders eklemek için 1'e, GANO'nuzu hesaplamak için 2'ye,")
+    print("Dersleri görüntülemek için 3'e, Çıkmak için 4'e basınız.")
+    print("-------------------------------")
     secim = input(": ")
     print()
     if secim == "1":
         dersgiris()
     elif secim == "2":
-        hesaplayici()
-    elif secim == "3":
+        if len(dersler) != 0:
+            hesaplayici()
+        else:
+            print("Lütfen önce ders ekleyiniz.")
+            time.sleep(1)
+            continue
+            
+    elif secim == "4":
+        print("Çıkılıyor...")
+        time.sleep(2)
         break
+    elif secim == "3":
+        dersgoruntuleme()
+    print("-------------------------------")
     
 
 
