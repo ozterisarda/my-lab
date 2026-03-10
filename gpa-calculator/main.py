@@ -1,4 +1,15 @@
 import time
+number = False
+harf_notu_tablosu = {
+    "aa":4,
+    "ba":3.5,
+    "bb":3,
+    "cb":2.5,
+    "cc":2,
+    "dc":1.5,
+    "dd":1,
+    "ff":0
+}
 def lister(a,b,c):
     ders = []
     ders.append(a)
@@ -24,39 +35,34 @@ def dersgiris():
         break
 
 def hesaplayici():
+    global number
     print("Hesaplanıyor...")
     time.sleep(1)
+    number = True
     for a in dersler:
-        puan = 0
-        if a[2].lower() == "aa":
-            puan = 4
-        elif a[2].lower() == "ba":
-            puan = 3.5
-        elif a[2].lower() == "bb":
-            puan = 3
-        elif a[2].lower() == "cb":
-            puan = 2.5
-        elif a[2].lower() == "cc":
-            puan = 2
-        elif a[2].lower() == "dc":
-            puan = 1.5
-        elif a[2].lower() == "dd":
-            puan = 1
-        elif a[2].lower() == "ff":
-            puan = 0
-        a[0] = puan
-
+        harf_notu = a[2].lower()
+        puan = harf_notu_tablosu.get(harf_notu, None)
+        a[2] = puan
     notes = []
     krediler = []
     for b in dersler:
-        note = b[0] * b[1]
+        note = b[2] * b[1]
         notes.append(note)
     for c in dersler:
         krediler.append(c[1])
     toplam = sum(notes)
     gpa = toplam / sum(krediler)
     print(gpa)
+
 def dersgoruntuleme():
+    global number
+    if number == True:
+        for b in dersler:
+            puan_notu = b[2]
+            ters_tablo = {v: k for k, v in harf_notu_tablosu.items()}
+            point = ters_tablo.get(puan_notu, None)
+            b[2] = point
+            number = False
     while True:
         if len(dersler) != 0:
             a = 0
@@ -94,6 +100,7 @@ def dersgoruntuleme():
 
 print("GANO Hesaplayıcıya hoş geldiniz.")
 while True:
+    
     time.sleep(1)
     print("-------------------------------")
     print("Ders eklemek için 1'e, GANO'nuzu hesaplamak için 2'ye,")
