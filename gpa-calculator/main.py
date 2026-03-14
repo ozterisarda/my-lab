@@ -49,7 +49,10 @@ def hesaplayici():
     for c in dersler:
         krediler.append(c[1])
     toplam = sum(notes)
-    gpa = toplam / sum(krediler)
+    try:
+        gpa = toplam / sum(krediler)
+    except ZeroDivisionError:
+        gpa = 0
     print(gpa)
 
 def dersgoruntuleme():
