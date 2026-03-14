@@ -76,7 +76,7 @@ def dersgoruntuleme():
                 print()
         else:
             print("Lütfen önce ders ekleyiniz.")
-            time.sleep(3)
+            time.sleep(1)
             
             break
         giris1 = input("Ders silmek için 1'e, Çıkmak için 2'ye basınız: ")
