@@ -21,6 +21,9 @@ def dersgiris():
         except ValueError:
             print("Lütfen geçerli bir kredi giriniz.")
             continue
+        if kredi < 0:
+            print("Lütfen geçerli bir kredi giriniz.")
+            continue
         harfnotu = input("Dersin harf notunu giriniz (AA, BA, BB, CB, CC, DC, DD, FF): ") 
         if harfnotu.lower().strip() not in harfler:
             print("Lütfen geçerli bir harf notu giriniz.")
