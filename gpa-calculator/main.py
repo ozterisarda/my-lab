@@ -89,7 +89,11 @@ def dersgoruntuleme():
             try:
                 del dersler[giris2-1]
                 print()
-                break
+                if len(dersler) != 0:
+                    continue
+                else:
+                    print("Gösterilecek başka ders yok.")
+                    break
             except IndexError:
                 print("Lütfen geçerli bir numara giriniz.")
         elif giris1 == "2":
