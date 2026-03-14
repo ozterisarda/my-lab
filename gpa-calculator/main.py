@@ -10,12 +10,7 @@ harf_notu_tablosu = {
     "dd":1,
     "ff":0
 }
-def lister(a,b,c):
-    ders = []
-    ders.append(a)
-    ders.append(b)
-    ders.append(c)
-    return ders
+
 dersler = []
 def dersgiris():
     harfler = ["aa", "ba", "bb", "cb", "cc", "dc", "dd", "ff"]
@@ -30,7 +25,7 @@ def dersgiris():
         if harfnotu.lower().strip() not in harfler:
             print("Lütfen geçerli bir harf notu giriniz.")
             continue
-        dersler.append(lister(dersadi,kredi,harfnotu))
+        dersler.append([dersadi,kredi,harfnotu])
         print()
         break
 
