@@ -58,12 +58,12 @@ def hesaplayici():
 def dersgoruntuleme():
     global number
     if number == True:
+        ters_tablo = {v: k for k, v in harf_notu_tablosu.items()}
         for b in dersler:
             puan_notu = b[2]
-            ters_tablo = {v: k for k, v in harf_notu_tablosu.items()}
             point = ters_tablo.get(puan_notu, None)
             b[2] = point
-            number = False
+        number = False
     while True:
         if len(dersler) != 0:
             a = 0
