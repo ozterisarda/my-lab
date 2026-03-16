@@ -5,6 +5,7 @@ def hesap_acma_menusu():
     while flag == True:
         hesap_adi = input("Hesap adı giriniz(Çıkmak için 'quit'): ")
         if hesap_adi == "quit":
+            flag = False
             break
         hesap["hesap adı"] = hesap_adi
         hesap_turu = int(input("Hesap türünüzü seçiniz(Vadeli için 1, Vadesiz için 2): "))
@@ -15,9 +16,12 @@ def hesap_acma_menusu():
         else:
             print("Geçersiz hesap türü.")
             continue
-        hesap["hesap bakiyesi"] = 0
-        hesaplar.append(hesap)
+        if flag == True:
+            hesap["hesap bakiyesi"] = 0
+            hesaplar.append(hesap)
         flag = False
+        
+        
     print("Açılan hesap: ")
     print(hesap)
     input("Devam etmek için enter'a basınız: \n")
