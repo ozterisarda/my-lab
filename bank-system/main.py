@@ -78,5 +78,9 @@ def menu():
             hesap_acma_menusu()
         elif menu_secim == "2":
             hesap_goruntuleme()
+        elif menu_secim == "3":
+            break
+        else:
+            print("Geçersiz giriş.")
 
 menu()
