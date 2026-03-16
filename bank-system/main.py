@@ -58,9 +58,16 @@ def para_menusu():
     secim = input("İşlem yapacağınız hesap adını giriniz: ")
     for hesap1 in hesaplar:
         if secim in hesap1.values():
-            secim = input("Para yatırmak için 1'e, Para çekmek için 2'ye, Çıkmak için 3'e basınız: ")
-            if secim == "1":
-                para_yatirma(hesap1)
+            while True:
+                secim = input("Para yatırmak için 1'e, Para çekmek için 2'ye, Çıkmak için 3'e basınız: ")
+                if secim == "1":
+                    para_yatirma(hesap1)
+                elif secim == "2":
+                    para_cekme(hesap1)
+                elif secim == "3":
+                    break
+                else:
+                    print("Geçersiz giriş.")
 
     
 def menu():
