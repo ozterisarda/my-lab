@@ -32,10 +32,10 @@ def hesap_goruntuleme():
         sira += 1
         print(str(sira)+". Hesap")
         for k, v in bu_hesap.items():
-            if type(v) != int and type(v) != float:
+            if type(v) != int and type(v) != float and (v == "vadeli" or v == "vadesiz"):
                 print(k.title()+": "+v.title())
             elif v != "vadeli" and v != "vadesiz" and type(v) != int and type(v) != float:
-                print(k+": "+v.title())
+                print(k.title()+": "+v)
             else:
                 print(k.title()+": "+str(v))
     para_menusu()
