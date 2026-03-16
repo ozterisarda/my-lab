@@ -42,7 +42,7 @@ def hesap_goruntuleme():
 def para_yatirma(ad):
     miktar = int(input("Yatımak istediğiniz miktarı giriniz: "))
     ad["hesap bakiyesi"] += miktar
-
+    print("Mevcut bakiye: "+str(ad["hesap bakiyesi"]))
 
 def para_menusu():
     secim = input("İşlem yapacağınız hesap adını giriniz: ")
