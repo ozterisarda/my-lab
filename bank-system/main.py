@@ -73,7 +73,7 @@ def para_menusu():
 def menu():
     print("Bankamıza hoş geldiniz. Lütfen işlem seçiniz.")
     while True:
-        menu_secim = input("Hesap açmak için 1'e, Hesaplarınızı incelemek için 2'ye,\nPara yatırmak için 3'e, Çıkış yapmak için 4'e basınız: ")
+        menu_secim = input("Hesap açmak için 1'e, Hesaplarınızı incelemek için 2'ye, Çıkış yapmak için 3'e basınız: ")
         if menu_secim == "1":
             hesap_acma_menusu()
         elif menu_secim == "2":
