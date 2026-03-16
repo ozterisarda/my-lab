@@ -43,6 +43,16 @@ def para_yatirma(ad):
     miktar = int(input("Yatımak istediğiniz miktarı giriniz: "))
     ad["hesap bakiyesi"] += miktar
     print("Mevcut bakiye: "+str(ad["hesap bakiyesi"]))
+def para_cekme(ad):
+    miktar = int(input("Çekmek istediğiniz miktarı giriniz(Mevcut bakiye: "+str(ad["hesap bakiyesi"])+"):"))
+    if miktar <= ad["hesap bakiyesi"]:
+        ad["hesap bakiyesi"] -= miktar
+        print("Mevcut bakiye: "+str(ad["hesap bakiyesi"]))
+    elif miktar <= 0:
+        print("Lütfen geçerli bir miktar giriniz.")
+    else:
+        print("Yetersiz bakiye.")
+        print("Mevcut bakiye: "+str(ad["hesap bakiyesi"]))
 
 def para_menusu():
     secim = input("İşlem yapacağınız hesap adını giriniz: ")
