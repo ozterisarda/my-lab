@@ -20,10 +20,14 @@ def hesap_acma_menusu():
             hesap["hesap bakiyesi"] = 0
             hesaplar.append(hesap)
         flag = False
-        
-        
     print("Açılan hesap: ")
-    print(hesap)
+    for k, v in hesap.items():
+            if type(v) != int and type(v) != float and (v == "vadeli" or v == "vadesiz"):
+                print(k.title()+": "+v.title())
+            elif v != "vadeli" and v != "vadesiz" and type(v) != int and type(v) != float:
+                print(k.title()+": "+v)
+            else:
+                print(k.title()+": "+str(v))
     input("Devam etmek için enter'a basınız: \n")
 
 def hesap_goruntuleme():
