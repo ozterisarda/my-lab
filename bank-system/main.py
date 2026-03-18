@@ -20,6 +20,7 @@ def hesap_acma_menusu():
             hesap["hesap bakiyesi"] = 0
             hesaplar.append(hesap)
         flag = False
+
     print("Açılan hesap: ")
     for k, v in hesap.items():
             if type(v) != int and type(v) != float and (v == "vadeli" or v == "vadesiz"):
@@ -48,7 +49,7 @@ def para_yatirma(ad):
     ad["hesap bakiyesi"] += miktar
     print("Mevcut bakiye: "+str(ad["hesap bakiyesi"]))
 def para_cekme(ad):
-    miktar = int(input("Çekmek istediğiniz miktarı giriniz(Mevcut bakiye: "+str(ad["hesap bakiyesi"])+"):"))
+    miktar = int(input("Çekmek istediğiniz miktarı giriniz(Mevcut bakiye: "+str(ad["hesap bakiyesi"])+"): "))
     if miktar <= ad["hesap bakiyesi"]:
         ad["hesap bakiyesi"] -= miktar
         print("Mevcut bakiye: "+str(ad["hesap bakiyesi"]))
