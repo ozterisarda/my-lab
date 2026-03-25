@@ -1,3 +1,4 @@
+'''
 hesaplar = []
 def hesap_acma_menusu():
     hesap = {}
@@ -89,3 +90,33 @@ def menu():
             print("Geçersiz giriş.")
 
 menu()
+'''
+class User():
+    def __init__(self, hesap_adi, hesap_turu):
+        self.hesap_adi = hesap_adi
+        self.hesap_turu = hesap_turu
+        self.hesap_bakiyesi = 0
+    def hesap_goruntuleme(self):
+        print("Hesap adı: "+self.hesap_adi)
+        print("Hesap türü: "+self.hesap_turu)
+        print("Hesap bakiyesi: "+str(self.hesap_bakiyesi))
+hesaplar = []
+def hesap_olustur():
+    hesap_adi = input("Hesap adı giriniz: ")
+    hesap_turu = input("Hesap türü giriniz: ")
+    yeni_hesap = User(hesap_adi, hesap_turu)
+    hesaplar.append(yeni_hesap)
+def hesapları_görüntüle():
+    for hesap in hesaplar:
+        print("Hesap "+str(hesaplar.index(hesap)+1)+":")
+        hesap.hesap_goruntuleme()
+        print()
+while True:
+    menu = int(input("Hesap oluşturmak için 1, Hesaplarınızı görüntülemek için 2, Çıkmak için 3'e basınız: "))
+    print("--------------------")
+    if menu == 1:
+        hesap_olustur()
+    elif menu == 2:
+        hesapları_görüntüle()
+    elif menu == 3:
+        break
