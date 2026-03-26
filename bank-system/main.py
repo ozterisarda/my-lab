@@ -1,3 +1,5 @@
+from my_modules.menu import Menu
+
 '''
 hesaplar = []
 def hesap_acma_menusu():
@@ -100,6 +102,7 @@ class User():
         print("Hesap adı: "+self.hesap_adi)
         print("Hesap türü: "+self.hesap_turu)
         print("Hesap bakiyesi: "+str(self.hesap_bakiyesi))
+        
 hesaplar = []
 def hesap_olustur():
     hesap_adi = input("Hesap adı giriniz: ")
@@ -107,16 +110,41 @@ def hesap_olustur():
     yeni_hesap = User(hesap_adi, hesap_turu)
     hesaplar.append(yeni_hesap)
 def hesapları_görüntüle():
-    for hesap in hesaplar:
-        print("Hesap "+str(hesaplar.index(hesap)+1)+":")
-        hesap.hesap_goruntuleme()
-        print()
-while True:
-    menu = int(input("Hesap oluşturmak için 1, Hesaplarınızı görüntülemek için 2, Çıkmak için 3'e basınız: "))
-    print("--------------------")
-    if menu == 1:
-        hesap_olustur()
-    elif menu == 2:
-        hesapları_görüntüle()
-    elif menu == 3:
-        break
+    if len(hesaplar) == 0:
+        print("Görüntülenecek hesap yok.")
+    else:
+        for hesap in hesaplar:
+            print("Hesap "+str(hesaplar.index(hesap)+1)+":")
+            hesap.hesap_goruntuleme()
+            print()
+        secim_2 = input("Seçmek istediğiniz hesap nurmarası: ")
+        current_hesap = hesaplar[int(secim_2)-1]
+        para_menusu = {
+        "1": ("Para Çek",lambda: para_cek(current_hesap)),
+        "2": ("Para Yatır",lambda: para_yatir(current_hesap)),
+        "0": ("Geri", lambda: "cik")
+    
+    }
+        menu_2 = Menu(para_menusu)
+        menu_2.run()
+def para_cek(hesap):
+    miktar = int(input("Çekmek istediğiniz tutar: "))
+    if miktar < hesap.hesap_bakiyesi:
+        hesap.hesap_bakiyesi -= miktar
+    else:
+        print("Yetersiz bakiye.")
+    print("Güncel bakiye: "+str(hesap.hesap_bakiyesi))
+def para_yatir(hesap):
+    miktar = int(input("Yatırmak istediğiniz tutar: "))
+    if miktar > 0:
+        hesap.hesap_bakiyesi += miktar
+        print("Güncel bakiye "+str(hesap.hesap_bakiyesi))
+
+    
+ilk_menu = {
+    "1": ("Hesap Oluştur",hesap_olustur),
+    "2": ("Hesapları Görüntüle",hesapları_görüntüle),
+    "0": ("Çıkış","cik"),
+}
+menu_1 = Menu(ilk_menu)
+menu_1.run()
